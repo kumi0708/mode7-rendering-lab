@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mode 7 Rendering Lab</title>
+  <meta name="description" content="Mode 7 pseudo-3D floor renderer in plain JavaScript — per-scanline projection, mipmaps, haze, billboard sprites.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1 data-i18n="title">Mode 7 レンダリング・ラボ</h1>
+      <p data-i18n="subtitle"></p>
+    </div>
+    <nav>
+      <a href="?view=textures" data-i18n="texturesLink"></a>
+      <a href="https://github.com/kumi0708/mode7-rendering-lab" data-i18n="readme"></a>
+      <button id="btn-lang" type="button">English</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <div class="stage-wrap">
+      <div id="stage" class="stage">
+        <canvas id="view" width="480" height="270"></canvas>
+        <canvas id="overlay"></canvas>
+        <div class="hud hud-left">
+          <div id="hud-lap" class="big"></div>
+          <div id="hud-time"></div>
+        </div>
+        <div class="hud hud-right">
+          <div id="hud-speed" class="big"></div>
+          <div id="hud-fps" class="small"></div>
+        </div>
+        <div id="hud-auto" class="badge" data-i18n="auto">AUTO</div>
+        <canvas id="minimap" width="200" height="200"></canvas>
+        <div id="loading" data-i18n="loading">…</div>
+      </div>
+      <div class="controls-help">
+        <button id="btn-auto" type="button" data-i18n="autoBtn"></button>
+        <span data-i18n="controlsBody"></span>
+      </div>
+    </div>
+
+    <aside class="panel">
+      <section>
+        <h2 data-i18n="camera"></h2>
+        <label><span data-i18n="pitch"></span> <output data-out="pitch"></output>
+          <input type="range" min="0" max="90" step="1" data-range="pitch"></label>
+        <label><span data-i18n="height"></span> <output data-out="height"></output>
+          <input type="range" min="4" max="300" step="1" data-range="height"></label>
+        <label><span data-i18n="fov"></span> <output data-out="fov"></output>
+          <input type="range" min="30" max="130" step="1" data-range="fov"></label>
+        <label><span data-i18n="dist"></span> <output data-out="camDist"></output>
+          <input type="range" min="0" max="160" step="1" data-range="camDist"></label>
+        <label><span data-i18n="res"></span> <output data-out="res"></output>
+          <input type="range" min="160" max="960" step="16" data-range="res"></label>
+        <div class="presets">
+          <span data-i18n="presets"></span>
+          <button type="button" data-preset="def" data-i18n="pDef"></button>
+          <button type="button" data-preset="low" data-i18n="pLow"></button>
+          <button type="button" data-preset="high" data-i18n="pHigh"></button>
+          <button type="button" data-preset="top" data-i18n="pTop"></button>
+          <button type="button" id="btn-reset" data-i18n="reset"></button>
+        </div>
+      </section>
+      <section>
+        <h2 data-i18n="layers"></h2>
+        <label class="chk"><input type="checkbox" data-toggle="guides"> <span data-i18n="tGuides"></span></label>
+        <label class="chk"><input type="checkbox" data-toggle="mipTint"> <span data-i18n="tMipTint"></span></label>
+        <label class="chk"><input type="checkbox" data-toggle="mips"> <span data-i18n="tMips"></span></label>
+        <label class="chk"><input type="checkbox" data-toggle="haze"> <span data-i18n="tHaze"></span></label>
+        <label class="chk"><input type="checkbox" data-toggle="mist"> <span data-i18n="tMist"></span></label>
+        <label class="chk"><input type="checkbox" data-toggle="sprites"> <span data-i18n="tSprites"></span></label>
+        <label class="chk"><input type="checkbox" data-toggle="minimap"> <span data-i18n="tMinimap"></span></label>
+      </section>
+      <section class="how">
+        <h2 data-i18n="how"></h2>
+        <div data-i18n="howBody"></div>
+      </section>
+    </aside>
+  </main>
+
+  <div id="texture-view" hidden></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
