@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1280px;height:670px;overflow:hidden;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif}
+.bg{position:absolute;inset:0;background:url(images/_bg.png) center/cover;image-rendering:pixelated}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,16,32,.93) 0%,rgba(10,16,32,.82) 44%,rgba(10,16,32,.15) 72%,rgba(10,16,32,0) 100%)}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0 2px,transparent 2px 4px)}
+.txt{position:absolute;left:68px;top:92px;width:700px;color:#fff}
+.tag{display:inline-block;background:#ffd23f;color:#151515;font-weight:800;font-size:22px;letter-spacing:.12em;padding:6px 14px;border-radius:6px;font-family:Menlo,monospace}
+h1{font-size:62px;line-height:1.22;margin:26px 0 22px;font-weight:800;text-shadow:0 4px 18px rgba(0,0,0,.5)}
+h1 em{font-style:normal;color:#ffd23f}
+p{font-size:25px;color:#c9d4ea;margin:0;line-height:1.6;font-weight:600}
+.chips{position:absolute;left:68px;bottom:62px;display:flex;gap:10px}
+.chips span{border:2px solid rgba(255,255,255,.55);color:#fff;font-size:19px;padding:5px 14px;border-radius:999px;font-weight:700;background:rgba(0,0,0,.25)}
+.rows{position:absolute;right:0;top:0;bottom:0;width:520px;background:repeating-linear-gradient(0deg,rgba(255,210,63,0) 0 34px,rgba(255,210,63,.0) 34px 36px)}
+</style></head><body>
+<div class="bg"></div><div class="scan"></div><div class="shade"></div>
+<div class="txt">
+<span class="tag">MODE 7 · PSEUDO 3D</span>
+<h1>1枚の平らな画像を<br><em>3Dの地面</em>に見せる技術</h1>
+<p>走査線ごとの射影で、奥へ続くレースコースを<br>ブラウザだけで描く</p>
+</div>
+<div class="chips"><span>走査線レンダリング</span><span>ミップマップ</span><span>霞</span><span>ビルボード</span></div>
+</body></html>
